@@ -1,0 +1,84 @@
+═══════════════════════════════════════════════════════════════
+  SIMPLE STEPS: Add Google Ads Code to Canva Website
+═══════════════════════════════════════════════════════════════
+
+STEP 1: Open Your Canva Website
+─────────────────────────────────
+• Go to canva.com
+• Log in to your account
+• Open your website project
+
+
+STEP 2: Find the Settings
+──────────────────────────
+• Look for a GEAR ICON (⚙️) or "Settings" button
+• Usually in the top right corner of the screen
+• Click on it
+
+
+STEP 3: Look for "Custom Code"
+───────────────────────────────
+• In the Settings menu, look for:
+  - "Custom Code"
+  - "Site Settings"
+  - "Advanced Settings"
+  - "Header Code"
+• Click on whichever one you see
+
+
+STEP 4: Copy the Code
+──────────────────────
+• Open the file: GOOGLE_ADS_CODE.html
+• Or copy this code:
+
+────────────────────────────────────────────────────────────
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-17777908155"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-17777908155');
+</script>
+────────────────────────────────────────────────────────────
+
+• Select ALL the code above (from <!-- to </script>)
+• Press Ctrl+C (or Cmd+C on Mac) to copy
+
+
+STEP 5: Paste the Code
+──────────────────────
+• Go back to Canva
+• In the "Custom Code" or "Header Code" box
+• Click inside the box
+• Press Ctrl+V (or Cmd+V on Mac) to paste
+• The code should appear in the box
+
+
+STEP 6: Save
+────────────
+• Click "Save" or "Apply" button
+• The code is now saved
+
+
+STEP 7: Publish Your Website
+─────────────────────────────
+• Click "Publish" button (usually at the top)
+• This makes the changes live on your website
+• Done! ✅
+
+
+═══════════════════════════════════════════════════════════════
+  THAT'S IT! Google Ads tracking is now active.
+═══════════════════════════════════════════════════════════════
+
+WHAT IF I CAN'T FIND "CUSTOM CODE"?
+────────────────────────────────────
+Try these locations:
+1. Settings → Site Settings → Custom Code
+2. Settings → Advanced → Custom Code  
+3. Publish → Settings → Custom Code
+4. Or contact Canva support
+
+═══════════════════════════════════════════════════════════════
+

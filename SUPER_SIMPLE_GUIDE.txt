@@ -1,0 +1,52 @@
+═══════════════════════════════════════════════════════════════
+  SUPER SIMPLE GUIDE: Add Chat Widget to Canva Website
+═══════════════════════════════════════════════════════════════
+
+STEP 1: Open the File
+──────────────────────
+• Go to: realestate_bot/COPY_PASTE_READY.html
+• Open it with any text editor (Notepad, TextEdit, etc.)
+
+
+STEP 2: Change the URL (IMPORTANT!)
+────────────────────────────────────
+• Press Ctrl+F (or Cmd+F on Mac)
+• Search for: YOUR-SERVER-URL.com
+• Replace it with your actual server URL
+  Example: https://my-chatbot.herokuapp.com
+
+
+STEP 3: Copy Everything
+────────────────────────
+• Press Ctrl+A (select all)
+• Press Ctrl+C (copy)
+
+
+STEP 4: Add to Canva
+────────────────────
+• Open your Canva website editor
+• Click "Apps" in the left sidebar
+• Search for "HTML" or "Embed"
+• Click "Add HTML"
+• Paste the code (Ctrl+V)
+• Click "Save"
+
+
+STEP 5: Publish
+───────────────
+• Click "Publish" on your Canva website
+• Done! ✅
+
+
+═══════════════════════════════════════════════════════════════
+  THAT'S IT! The chat button will appear on your website.
+═══════════════════════════════════════════════════════════════
+
+Need Help?
+──────────
+• Make sure you changed YOUR-SERVER-URL.com to your real URL
+• The chat button appears in the bottom right corner
+• Click it to open the chat window
+
+═══════════════════════════════════════════════════════════════
+

@@ -1,0 +1,57 @@
+═══════════════════════════════════════════════════════════════
+  YOUR CHAT WIDGET IS READY! 
+═══════════════════════════════════════════════════════════════
+
+📁 FILE TO USE: realestate_bot/COPY_PASTE_READY.html
+
+═══════════════════════════════════════════════════════════════
+  WHAT TO DO NOW:
+═══════════════════════════════════════════════════════════════
+
+STEP 1: Open the file
+──────────────────────
+• Go to: realestate_bot/COPY_PASTE_READY.html
+• Right-click → Open With → Text Editor (or Notepad)
+
+STEP 2: Find and replace the URL
+─────────────────────────────────
+• Press Ctrl+F (or Cmd+F on Mac)
+• Search for: YOUR-SERVER-URL.com
+• Replace with: YOUR ACTUAL SERVER URL
+  (Example: my-chatbot.herokuapp.com)
+
+STEP 3: Copy everything
+───────────────────────
+• Press Ctrl+A (select all)
+• Press Ctrl+C (copy)
+
+STEP 4: Add to Canva
+────────────────────
+• Open your Canva website
+• Click "Apps" → Search "HTML" or "Embed"
+• Click "Add HTML"
+• Paste the code (Ctrl+V)
+• Click "Save"
+
+STEP 5: Publish
+───────────────
+• Click "Publish"
+• Done! ✅
+
+═══════════════════════════════════════════════════════════════
+  NEED YOUR SERVER URL?
+═══════════════════════════════════════════════════════════════
+
+If you don't have a server URL yet, you need to:
+1. Deploy your FastAPI server to a hosting service
+2. Get the public URL from your hosting provider
+3. Then update the file with that URL
+
+Popular hosting options:
+• Heroku (herokuapp.com)
+• Railway (railway.app)
+• Render (render.com)
+• DigitalOcean (digitalocean.com)
+
+═══════════════════════════════════════════════════════════════
+

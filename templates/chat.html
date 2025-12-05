@@ -1,0 +1,466 @@
+<!-- templates/chat.html -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-mortization - Real Estate Assistant</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .chat-container {
+            width: 100%;
+            max-width: 800px;
+            height: 90vh;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        
+        .chat-header {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+        
+        .chat-header h1 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+        
+        .chat-header p {
+            opacity: 0.9;
+            font-size: 14px;
+        }
+        
+        .chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .message {
+            max-width: 80%;
+            padding: 15px;
+            border-radius: 18px;
+            position: relative;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .user-message {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 5px;
+        }
+        
+        .bot-message {
+            background: #f0f2f5;
+            color: #333;
+            align-self: flex-start;
+            border-bottom-left-radius: 5px;
+        }
+        
+        .bot-message strong {
+            color: #4facfe;
+        }
+        
+        .bot-message a {
+            color: #4facfe;
+            text-decoration: underline;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .bot-message a:hover {
+            color: #00f2fe;
+            text-decoration: underline;
+        }
+        
+        .bot-message ul, .bot-message ol {
+            margin: 10px 0;
+            padding-left: 25px;
+        }
+        
+        .bot-message li {
+            margin: 16px 0;
+            line-height: 1.6;
+        }
+        
+        .bot-message p {
+            margin: 12px 0;
+            line-height: 1.6;
+        }
+        
+        /* Style bullet points with spacing */
+        .bot-message {
+            white-space: pre-wrap;
+            line-height: 1.8;
+        }
+        
+        /* Add extra spacing for double line breaks */
+        .bot-message br + br {
+            margin-top: 8px;
+            display: block;
+        }
+        
+        .typing-indicator {
+            display: none;
+            align-self: flex-start;
+            padding: 15px;
+            background: #f0f2f5;
+            border-radius: 18px;
+            border-bottom-left-radius: 5px;
+        }
+        
+        .typing-dots {
+            display: flex;
+            gap: 4px;
+        }
+        
+        .typing-dots span {
+            width: 8px;
+            height: 8px;
+            background: #999;
+            border-radius: 50%;
+            animation: typing 1.4s infinite;
+        }
+        
+        .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+        
+        @keyframes typing {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 1; }
+        }
+        
+        .chat-input-container {
+            padding: 20px;
+            border-top: 1px solid #eee;
+            display: flex;
+            gap: 10px;
+        }
+        
+        #chat-input {
+            flex: 1;
+            padding: 15px 20px;
+            border: 2px solid #e1e5e9;
+            border-radius: 25px;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        
+        #chat-input:focus {
+            border-color: #4facfe;
+        }
+        
+        #send-button {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s;
+        }
+        
+        #send-button:hover {
+            transform: scale(1.05);
+        }
+        
+        #clear-button {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-top: 10px;
+            transition: background 0.3s;
+        }
+        
+        #clear-button:hover {
+            background: #ff5252;
+        }
+        
+        .quick-questions {
+            padding: 15px 20px;
+            border-top: 1px solid #eee;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .quick-question {
+            background: #f0f2f5;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .quick-question:hover {
+            background: #e1e5e9;
+        }
+    </style>
+</head>
+<body>
+    <div class="chat-container">
+        <div class="chat-header">
+            <h1>🏠 AI-mortization Real Estate Assistant</h1>
+            <p>Ask me anything about real estate, mortgages, and home buying</p>
+        </div>
+        
+        <div class="chat-messages" id="chat-messages">
+            <!-- Messages will appear here -->
+        </div>
+        
+        <div class="typing-indicator" id="typing-indicator">
+            <div class="typing-dots">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+        
+        <div class="quick-questions">
+            <button class="quick-question" onclick="sendQuickQuestion('Ontario home prices?')">🏠 Home Prices</button>
+            <button class="quick-question" onclick="sendQuickQuestion('Current mortgage rates?')">💰 Mortgage Rates</button>
+            <button class="quick-question" onclick="sendQuickQuestion('First-time buyer programs?')">🎓 First-Time Buyers</button>
+            <button class="quick-question" onclick="sendQuickQuestion('Best time to buy?')">📅 Best Time to Buy</button>
+        </div>
+        
+        <div class="chat-input-container">
+            <input type="text" id="chat-input" placeholder="Ask about real estate, mortgages, or home buying..." autocomplete="off">
+            <button id="send-button">➤</button>
+        </div>
+        
+        <div style="text-align: center; padding: 10px;">
+            <button id="clear-button">Clear Chat</button>
+        </div>
+    </div>
+
+    <script>
+        // Generate session ID
+        const sessionId = 'session_' + Math.random().toString(36).substr(2, 9);
+        let isTyping = false;
+        
+        // Initial greeting
+        setTimeout(() => {
+            addMessage('Hello! I\'m AI-mortization, your real estate assistant. Ask me anything about real estate, mortgages, or home buying!', 'bot');
+        }, 500);
+        
+        // Add message to chat
+        function addMessage(text, sender) {
+            const messagesDiv = document.getElementById('chat-messages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}-message`;
+            
+            // Format text with proper spacing for bullet points
+            let formattedText = text;
+            
+            // Process each line to add spacing after bullet points
+            let lines = formattedText.split('\n');
+            let result = [];
+            
+            for (let i = 0; i < lines.length; i++) {
+                let line = lines[i];
+                let trimmed = line.trim();
+                
+                // If this is a bullet point
+                if (trimmed.startsWith('•')) {
+                    result.push(line);
+                    // Check next line - if it's not a bullet and not empty, add spacing
+                    let nextLine = i + 1 < lines.length ? lines[i + 1].trim() : '';
+                    if (nextLine !== '' && !nextLine.startsWith('•')) {
+                        result.push(''); // Add blank line for spacing
+                    }
+                } else if (trimmed !== '') {
+                    // Regular text line
+                    result.push(line);
+                } else {
+                    // Empty line - keep it for spacing
+                    result.push('');
+                }
+            }
+            
+            formattedText = result.join('\n');
+            
+            // Convert links FIRST (before converting newlines to preserve URL structure)
+            // Format 1: Markdown links [text](url)
+            formattedText = formattedText.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer" style="color: #4facfe; text-decoration: underline; font-weight: 500;">$1</a>');
+            
+            // Format 2: Direct URLs (https://calendly.com/...) - convert to clickable links
+            // Only convert URLs that aren't already inside <a> tags
+            formattedText = formattedText.replace(/(https?:\/\/[^\s\)<]+)/g, function(match) {
+                // Check if this URL is already inside an anchor tag
+                const beforeMatch = formattedText.substring(0, formattedText.indexOf(match));
+                if (beforeMatch.includes('<a') && !beforeMatch.match(/<a[^>]*>[\s\S]*$/)) {
+                    return match; // Already in a link, don't convert
+                }
+                return '<a href="' + match + '" target="_blank" rel="noopener noreferrer" style="color: #4facfe; text-decoration: underline; font-weight: 500;">' + match + '</a>';
+            });
+            
+            // Replace double newlines with double <br> for spacing, single newlines with single <br>
+            formattedText = formattedText.replace(/\n\n+/g, '<br><br>');
+            formattedText = formattedText.replace(/\n/g, '<br>');
+            
+            // Convert **bold** to <strong>
+            formattedText = formattedText.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+            
+            messageDiv.innerHTML = formattedText;
+            messagesDiv.appendChild(messageDiv);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+            
+            // Ensure all links are clickable (double-check for any missed URLs)
+            const links = messageDiv.querySelectorAll('a');
+            links.forEach(link => {
+                if (!link.getAttribute('href')) {
+                    const text = link.textContent;
+                    if (text.startsWith('http')) {
+                        link.setAttribute('href', text);
+                        link.setAttribute('target', '_blank');
+                        link.setAttribute('rel', 'noopener noreferrer');
+                    }
+                }
+            });
+        }
+        
+        // Show/hide typing indicator
+        function showTyping(show) {
+            const typingIndicator = document.getElementById('typing-indicator');
+            typingIndicator.style.display = show ? 'flex' : 'none';
+            isTyping = show;
+            document.getElementById('chat-messages').scrollTop = document.getElementById('chat-messages').scrollHeight;
+        }
+        
+        // Send message
+        async function sendMessage() {
+            const input = document.getElementById('chat-input');
+            const message = input.value.trim();
+            
+            if (!message || isTyping) return;
+            
+            // Add user message
+            addMessage(message, 'user');
+            input.value = '';
+            
+            // Show typing indicator
+            showTyping(true);
+            
+            try {
+                const response = await fetch('/api/chat', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        message: message,
+                        session_id: sessionId
+                    }),
+                    // Add timeout
+                    signal: AbortSignal.timeout(30000)
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const data = await response.json();
+                
+                // Hide typing indicator
+                showTyping(false);
+                
+                if (data.success) {
+                    addMessage(data.response, 'bot');
+                } else {
+                    addMessage('Sorry, I encountered an error. Please try again.', 'bot');
+                }
+                
+            } catch (error) {
+                showTyping(false);
+                
+                if (error.name === 'TimeoutError') {
+                    addMessage('The request is taking too long. Please try again.', 'bot');
+                } else if (error.name === 'AbortError') {
+                    addMessage('Request was cancelled. Please try again.', 'bot');
+                } else {
+                    addMessage('Sorry, I\'m having trouble connecting. Please check your connection and try again.', 'bot');
+                }
+            }
+        }
+        
+        // Send quick question
+        function sendQuickQuestion(question) {
+            document.getElementById('chat-input').value = question;
+            sendMessage();
+        }
+        
+        // Clear chat
+        async function clearChat() {
+            try {
+                await fetch(`/api/clear/${sessionId}`);
+                document.getElementById('chat-messages').innerHTML = '';
+                
+                // Add new greeting
+                setTimeout(() => {
+                    addMessage('Chat cleared! How can I help you with real estate, mortgages, or home buying today?', 'bot');
+                }, 300);
+                
+            } catch (error) {
+                console.error('Error clearing chat:', error);
+            }
+        }
+        
+        // Event listeners
+        document.getElementById('send-button').addEventListener('click', sendMessage);
+        document.getElementById('clear-button').addEventListener('click', clearChat);
+        
+        document.getElementById('chat-input').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+        
+        // Auto-focus input
+        document.getElementById('chat-input').focus();
+    </script>
+</body>
+</html>
+
